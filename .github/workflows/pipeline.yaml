@@ -1,0 +1,29 @@
+#Give it a name so we can get back to it if something unexpected happened
+
+name: CI Pipeline
+
+#Make sure that it will work on the "main" branch for testing
+
+on:
+  push:
+    branches: [main]
+
+#A group of steps that runs together
+
+jobs:
+  build:
+    runs-on: ubuntu-latest #Fast_LightWeight_WidelySupported
+    steps:
+       - name: Checkout code
+         uses: actions/checkout@v5 #Using a prebuilt GitHub action
+
+       - name: Set up Node.js
+         uses: actions/setup-node@v3
+         with:
+            node-version: 16
+
+       - name: Install dependencies
+         run: npm install
+
+       - name: Run tests
+         run: npm test
